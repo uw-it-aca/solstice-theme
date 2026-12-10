@@ -3,20 +3,25 @@
   "version": "1.0.8",
   "private": true,
   "files": [
-    "dist",
+    "src/scss",
+    "dist/solstice.min.css",
+    "dist/solstice-*.min.css",
     "LICENSE",
     "package.json",
     "README.md"
   ],
   "type": "module",
-  "main": "./dist/solstice.scss",
+  "main": "./src/scss/solstice.scss",
   "exports": {
-    "./dist/solstice.scss": "./dist/solstice.scss",
-    "./dist/solstice.min.css": "./dist/solstice.min.css",
-    "./dist/solstice.css.map": "./dist/solstice.css.map"
+    "./dist/solstice.scss": "./src/scss/solstice.scss",
+    "./dist/solstice.min.css": "./dist/solstice.min.css"
   },
   "scripts": {
-    "sass": "sass --load-path=./node_modules/ dist/solstice.scss dist/solstice.min.css --style compressed --no-source-map",
+    "dev": "vite",
+    "build": "vite build",
+    "build:release": "npm run build && node scripts/release-css.mjs",
+    "test": "node --test",
+    "prepare": "npm run build",
     "oxfmt": "oxfmt",
     "oxfmt:check": "oxfmt --check"
   },
@@ -27,6 +32,7 @@
   },
   "devDependencies": {
     "oxfmt": "^0.62.0",
-    "sass": "^1.102.0"
+    "sass": "^1.102.0",
+    "vite": "^7.3.8"
   }
 }
