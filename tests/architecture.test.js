@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
+  existsSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -63,13 +64,30 @@ test("packed theme supports the legacy Vite SCSS import and CSS export", async (
   const packDir = mkdtempSync(join(tmpdir(), "solstice-pack-"));
   t.after(() => rmSync(packDir, { recursive: true, force: true }));
 
-  const packOutput = execFileSync(
+  execFileSync(
     npmBin,
-    ["pack", "--json", "--ignore-scripts", "--pack-destination", packDir],
-    { cwd: root, encoding: "utf8" },
+    ["pack", "--ignore-scripts", "--pack-destination", packDir],
+    { cwd: root, stdio: "pipe" },
   );
-  const [manifest] = JSON.parse(packOutput);
-  const packedPaths = new Set(manifest.files.map((file) => file.path));
+
+  const packageJson = JSON.parse(
+    readFileSync(join(root, "package.json"), "utf8"),
+  );
+  const tarballPath = join(
+    packDir,
+    `${packageJson.name}-${packageJson.version}.tgz`,
+  );
+  assert.ok(existsSync(tarballPath), "npm pack did not create the tarball");
+
+  const archiveEntries = execFileSync("tar", ["-tf", tarballPath], {
+    encoding: "utf8",
+  });
+  const packedPaths = new Set(
+    archiveEntries
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .map((entry) => entry.replace(/^package\//, "")),
+  );
 
   for (const expectedPath of [
     "src/scss/solstice.scss",
@@ -100,13 +118,7 @@ test("packed theme supports the legacy Vite SCSS import and CSS export", async (
 
   execFileSync(
     npmBin,
-    [
-      "install",
-      "--ignore-scripts",
-      "--no-audit",
-      "--no-fund",
-      join(packDir, manifest.filename),
-    ],
+    ["install", "--ignore-scripts", "--no-audit", "--no-fund", tarballPath],
     { cwd: consumerDir, stdio: "pipe" },
   );
 

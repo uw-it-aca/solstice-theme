@@ -1,4 +1,4 @@
-name: CI/CD
+name: Azure Static Web Apps white-pond-06f7a571e
 
 on:
   push:
