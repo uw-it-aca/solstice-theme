@@ -5,7 +5,7 @@
   "files": [
     "src/scss",
     "dist/solstice.min.css",
-    "dist/solstice-*.min.css",
+    "dist/solstice-theme@*/solstice.min.css",
     "LICENSE",
     "package.json",
     "README.md"
@@ -20,6 +20,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:release": "npm run build && node scripts/release-css.mjs",
+    "release:stage": "node scripts/stage-releases.mjs",
     "test": "node --test",
     "prepare": "npm run build",
     "oxfmt": "oxfmt",
