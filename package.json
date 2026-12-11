@@ -1,11 +1,11 @@
 {
   "name": "solstice-theme",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "private": true,
   "files": [
     "src/scss",
     "dist/solstice.min.css",
-    "dist/solstice-*.min.css",
+    "dist/solstice-theme@*/solstice.min.css",
     "LICENSE",
     "package.json",
     "README.md"
@@ -20,8 +20,9 @@
     "dev": "vite",
     "build": "vite build",
     "build:release": "npm run build && node scripts/release-css.mjs",
+    "release:stage": "node scripts/stage-releases.mjs",
     "test": "node --test",
-    "prepare": "npm run build",
+    "prepare": "node scripts/prepare.mjs",
     "oxfmt": "oxfmt",
     "oxfmt:check": "oxfmt --check"
   },

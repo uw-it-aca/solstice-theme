@@ -4,57 +4,81 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Solstice Theme</title>
+
+    <!-- google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@400;500;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- prismjs styles -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"
+    />
+    <!-- solstice styles -->
     <link rel="stylesheet" href="/src/scss/solstice.scss" />
   </head>
-  <body>
+  <body class="bg-body ff-encode-sans">
     <main class="container py-5">
       <h1>Solstice Theme</h1>
       <p class="lead">UW-IT Solstice theme for Bootstrap.</p>
 
-      <h2>Headings</h2>
-      <h1>Heading 1</h1>
-      <h2>Heading 2</h2>
-      <h3>Heading 3</h3>
-
-      <h2 class="mt-4">Buttons</h2>
-      <div class="d-flex mb-4 flex-wrap gap-2">
-        <button type="button" class="btn btn-primary">Primary</button>
-        <button type="button" class="btn btn-secondary">Secondary</button>
-        <button type="button" class="btn btn-success">Success</button>
-        <button type="button" class="btn btn-danger">Danger</button>
-        <button type="button" class="btn btn-warning">Warning</button>
-        <button type="button" class="btn btn-info">Info</button>
-        <button type="button" class="btn btn-light">Light</button>
-        <button type="button" class="btn btn-dark">Dark</button>
+      <h2>Install</h2>
+      <h3>Using npm</h3>
+      <div class="mb-3">
+        <p>Install from a Git tag:</p>
+        <pre
+          class="bg-body-tertiary m-0 rounded border p-3 pe-5"
+          data-copy-label="Copy npm install command"
+          data-prismjs-copy-timeout="2000"
+        ><code class="language-bash">npm install github:uw-it-aca/solstice-theme#__SOLSTICE_VERSION__</code></pre>
+      </div>
+      <div class="mb-3">
+        <p>Then import the compiled CSS:</p>
+        <pre
+          class="bg-body-tertiary m-0 rounded border p-3 pe-5"
+          data-copy-label="Copy CSS import"
+          data-prismjs-copy-timeout="2000"
+        ><code class="language-javascript">import "solstice-theme/dist/solstice.min.css";</code></pre>
       </div>
 
-      <h2>Form</h2>
-      <form class="mb-4" style="max-width: 28rem">
-        <div class="mb-3">
-          <label for="name" class="form-label">Name</label>
-          <input
-            type="text"
-            class="form-control"
-            id="name"
-            placeholder="Your name"
-          />
-        </div>
-        <div class="mb-3">
-          <label for="email" class="form-label">Email</label>
-          <input
-            type="email"
-            class="form-control"
-            id="email"
-            placeholder="you@example.com"
-          />
-        </div>
-        <button type="submit" class="btn btn-primary">Submit</button>
-      </form>
-
-      <h2>Alert</h2>
-      <div class="alert alert-primary" role="alert">
-        This page is styled with <code>solstice.min.css</code>.
+      <h3>CDN</h3>
+      <div class="mb-3">
+        <p>Add the compiled stylesheet to your HTML:</p>
+        <pre
+          class="bg-body-tertiary m-0 rounded border p-3 pe-5"
+          data-copy-label="Copy CDN stylesheet link"
+          data-prismjs-copy-timeout="2000"
+        ><code class="language-markup">&lt;link
+  rel="stylesheet"
+  href="https://white-pond-06f7a571e.5.azurestaticapps.net/solstice-theme@__SOLSTICE_VERSION__/solstice.min.css"
+/&gt;</code></pre>
       </div>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-bash.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/keep-markup/prism-keep-markup.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+    <script>
+      Prism.hooks.add("complete", function (env) {
+        var pre = env.element.parentElement;
+        if (!pre) return;
+
+        var wrapper = pre.closest(".code-toolbar");
+        if (!wrapper) return;
+
+        var button = wrapper.querySelector(".copy-to-clipboard-button");
+        var label = pre.getAttribute("data-copy-label");
+        if (button && label) button.setAttribute("aria-label", label);
+      });
+    </script>
   </body>
 </html>

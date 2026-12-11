@@ -1,0 +1,71 @@
+name: Publish versioned release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish_and_deploy:
+    if: github.event_name == 'release' && github.event.action == 'published' && !github.event.release.draft && !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    name: Publish and Deploy Release
+    permissions:
+      contents: write
+    concurrency:
+      group: solstice-deploy-refs/heads/main
+      cancel-in-progress: false
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          submodules: true
+          lfs: false
+
+      - name: Use Node.js 20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install packages
+        run: npm install
+
+      - name: Validate release tag
+        run: node scripts/verify-release-tag.mjs "$RELEASE_TAG"
+
+      - name: Lint with Oxfmt
+        run: npm run oxfmt:check
+
+      - name: Test source, build, and package contracts
+        run: npm test
+
+      - name: Build versioned release
+        run: npm run build:release
+
+      - name: Adopt published release
+        run: node scripts/ensure-release-asset.mjs --tag "$RELEASE_TAG"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+
+      - name: Restore all published releases
+        run: npm run release:stage
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+
+      - name: Deploy prepared site
+        id: builddeploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_WHITE_POND_06F7A571E }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: "upload"
+          app_location: "dist"
+          api_location: ""
+          output_location: ""
+          skip_app_build: true
