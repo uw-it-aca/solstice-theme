@@ -1,6 +1,6 @@
 {
   "name": "solstice-theme",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "private": true,
   "files": [
     "src/scss",
@@ -22,7 +22,7 @@
     "build:release": "npm run build && node scripts/release-css.mjs",
     "release:stage": "node scripts/stage-releases.mjs",
     "test": "node --test",
-    "prepare": "npm run build",
+    "prepare": "node scripts/prepare.mjs",
     "oxfmt": "oxfmt",
     "oxfmt:check": "oxfmt --check"
   },

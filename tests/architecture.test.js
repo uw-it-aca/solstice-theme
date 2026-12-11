@@ -256,6 +256,16 @@ test("versioned CSS is created only by the release build", (t) => {
   assert.ok(packedPaths.has(`dist/${versionedDir}/solstice.min.css`));
   assert.ok(!packedPaths.has("dist/index.html"));
 
+  execFileSync(process.execPath, [join(root, "scripts", "prepare.mjs")], {
+    cwd: root,
+    env: { ...process.env, npm_command: "pack" },
+    stdio: "pipe",
+  });
+  assert.ok(
+    existsSync(join(distDir, versionedDir, "solstice.min.css")),
+    "npm pack preparation must preserve release artifacts",
+  );
+
   execFileSync(npmBin, ["run", "build"], { cwd: root, stdio: "pipe" });
   assert.deepEqual(readdirSync(distDir).sort(), [
     "index.html",
